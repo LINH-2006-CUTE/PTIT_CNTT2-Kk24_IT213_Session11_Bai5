@@ -1,0 +1,43 @@
+spring:
+    application:
+        name: Bai5_IT213_SS11
+    ai:
+        openai:
+            api-key: ${OPEN_ROUTER_API_KEY}
+            base-url: ${OPEN_ROUTER_BASED_URL}
+            chat:
+                model: ${OPEN_ROUTER_MODEL}
+                temperature: 0.3
+
+management:
+    endpoints:
+        web:
+            exposure:
+                include: health,info
+    otlp:
+        metrics:
+            export:
+                enabled: false
+
+    metrics:
+        export:
+            otlp:
+                enabled: false
+
+    tracing:
+        sampling:
+            probability: 1.0
+
+otel:
+    exporter:
+        otlp:
+            endpoint: http://localhost:3000/api/public/otel
+            headers:
+                Authorization: "Basic ${BASE64_AUTH}"
+                x-langfuse-ingestion-version: "4"
+
+
+langfuse:
+    host: http://localhost:3000
+    public-key: ${LANGFUSE_PUBLIC_KEY}
+    secret-key: ${LANGFUSE_SECRET_KEY}
